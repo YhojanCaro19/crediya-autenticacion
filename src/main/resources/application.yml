@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: crediya-autenticacion
+  r2dbc:
+    url: ${DB_URL:r2dbc:postgresql://localhost:5432/autenticacion}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  sql:
+    init:
+      mode: always
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+
+seguridad:
+  jwt:
+    secreto: ${JWT_SECRET:Y3JlZGl5YS1jbGF2ZS1zZWNyZXRhLXBhcmEtZmlybWFyLWxvcy10b2tlbnMtand0LTIwMjY=}
+    expiracion-minutos: ${JWT_EXPIRATION_MINUTES:60}
+  admin-inicial:
+    correo: ${ADMIN_EMAIL:admin@crediya.com}
+    clave: ${ADMIN_PASSWORD:Admin123*}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    co.com.crediya: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
